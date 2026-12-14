@@ -25,7 +25,8 @@ interface Place {
   address?: string
   hours?: string
   price_range?: string
-  is_open?: boolean
+  // DB에서 null로 오는 경우가 있다 (영업 상태 정보 없음)
+  is_open?: boolean | null
   lat?: number
   lng?: number
 }
@@ -133,7 +134,8 @@ export default function PlaceDetail({ place, locale }: PlaceDetailProps) {
           </span>
         </div>
         {/* 영업 상태 */}
-        {place.is_open !== undefined && (
+        {/* is_open이 null/undefined면 배지를 숨긴다 (true일 때만 영업중, false일 때만 영업종료) */}
+        {typeof place.is_open === 'boolean' && (
           <div className="absolute top-4 right-4">
             <span className={`text-xs font-semibold px-3 py-1.5 rounded-full ${
               place.is_open
